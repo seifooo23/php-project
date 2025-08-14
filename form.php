@@ -7,8 +7,15 @@ include ('submit.php');
 $state->execute([
     ":title"=> $title,
     ":message"=> $message,
-    ":date"=> $date,
+    ":date"=> $date
 ]);
+
+var_dump($_FILES);
+if(!empty($_FILES["image"]) && !empty($_FILES["image"])) {
+    if ($_FILES["image"]["error"] == 0 && $_FILES["image"]["size"] > 0) {
+        move_uploaded_file( $_FILES["image"]["tmp_name"], __DIR__ . "/images/" . $_FILES["image"]["name"]);
+    }
+};
 
 ?>
 
@@ -61,6 +68,8 @@ $state->execute([
                     <label class="from-group__label" for="message">Message:</label>
                     <textarea class="from-group__input" id="message" name="message" required rows="6"></textarea>
                 </div>
+                <input type="file" name="image" />
+                <input type="submit" value="Submit!" />
                 <div class="form-submit">
                     <button type="submit" class="button">
                         <svg class="button__icon" viewBox="0 0 34.7163912799 33.4350009649">

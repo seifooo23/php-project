@@ -69,15 +69,11 @@ $result = $state->fetchAll(PDO::FETCH_ASSOC);
                 <li class="pagination__li">
                     <a class="pagination__link" href="#">⏴</a>
                 </li>
+                <?php for($i = 1; $i <= $pageSize; $i++): ?>
                 <li class="pagination__li">
-                    <a class="pagination__link pagination__link--active" href="index.php?<?php echo http_build_query(['page'=>$page])?>">1</a>
+                    <a class="pagination__link pagination__link--active" href="index.php?<?php echo http_build_query(['page'=>$i + 1])?>"><?php echo $i; ?></a>
                 </li>
-                <li class="pagination__li">
-                    <a class="pagination__link" href="index.php?<?php echo http_build_query(['page'=>$page])?>">2</a>
-                </li>
-                <li class="pagination__li">
-                    <a class="pagination__link" href="index.php?<?php echo http_build_query(['page'=>$page])?>">3</a>
-                </li>
+                <?php endfor; ?>
                 <li class="pagination__li">
                     <a class="pagination__link" href="#">⏵</a>
                 </li>
